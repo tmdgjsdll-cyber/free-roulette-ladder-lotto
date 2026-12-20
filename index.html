@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>랜덤 룰렛·사다리타기·로또 번호 생성기·제비뽑기 무료 | 랜덤픽</title>
+<meta name="description" content="무료 랜덤 도구 4종을 한 페이지에서: 감속 회전 애니메이션 랜덤 돌림판(룰렛, 점심 메뉴·벌칙 프리셋, 당첨 이력), 2~12명 사다리타기(한 명씩·전체 결과 애니메이션), 로또 6/45 번호 생성기(1~5게임·고정수·제외수·번호대별 색상 공·기록 저장), 제비뽑기·팀 나누기. 설치·회원가입 없이 브라우저에서 바로, 서버 전송 없음.">
+<meta name="keywords" content="랜덤 룰렛, 돌림판, 룰렛 돌리기, 점심 메뉴 룰렛, 사다리타기, 사다리 게임, 로또 번호 생성기, 로또 6/45, 로또 번호 뽑기, 고정수 제외수, 제비뽑기, 팀 나누기, 무작위 추첨, 랜덤 추첨기">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pick.rttp.kr/">
+<meta name="google-adsense-account" content="ca-pub-4256517596046842">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="랜덤픽">
+<meta property="og:title" content="랜덤 룰렛·사다리타기·로또 번호 생성기·제비뽑기 무료">
+<meta property="og:description" content="랜덤 돌림판(룰렛), 사다리타기, 로또 6/45 번호 생성기, 제비뽑기·팀 나누기를 한 페이지에서 무료로. 감속 회전 애니메이션, 1~5게임 로또, 고정수·제외수, 기록 저장까지.">
+<meta property="og:url" content="https://pick.rttp.kr/">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<!-- 애드센스 승인 후 아래 주석을 해제하면 광고가 표시됩니다.
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4256517596046842" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "랜덤픽 — 랜덤 룰렛·사다리타기·로또 번호 생성기·제비뽑기",
+  "url": "https://pick.rttp.kr/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (웹 브라우저)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "inLanguage": "ko",
+  "description": "Canvas 기반 감속 회전 랜덤 돌림판(룰렛), 2~12명 사다리타기(한 명씩·전체 결과 애니메이션), 로또 6/45 번호 생성기(1~5게임·고정수·제외수·번호대별 색상 공·기록 저장), 제비뽑기·팀 나누기를 제공하는 무료 웹 도구."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "랜덤 돌림판(룰렛)은 정말 공정한가요?", "acceptedAnswer": { "@type": "Answer", "text": "각 항목에 정확히 같은 넓이의 칸을 배정하고, 브라우저의 보안 난수(crypto.getRandomValues)로 당첨 칸을 먼저 뽑은 뒤 그 칸에 멈추도록 감속 회전합니다. 항목이 n개이면 각 항목의 당첨 확률은 모두 1/n로 같습니다. 다만 재미와 의사결정 보조를 위한 도구입니다." } },
+    { "@type": "Question", "name": "사다리타기는 몇 명까지 할 수 있고 결과가 겹치지 않나요?", "acceptedAnswer": { "@type": "Answer", "text": "인원 수는 2명부터 12명까지 설정할 수 있습니다. 가로선은 무작위로 자동 생성되며, 한 사람은 반드시 하나의 결과 열에 도착하므로 참가자끼리 결과가 겹치지 않습니다. [한 명씩 실행]으로 선택한 참가자의 경로만 애니메이션으로 보거나 [전체 결과 실행]으로 모든 참가자의 결과를 한 번에 확인할 수 있습니다." } },
+    { "@type": "Question", "name": "로또 6/45 번호 생성기는 어떻게 번호를 뽑나요?", "acceptedAnswer": { "@type": "Answer", "text": "1부터 45까지의 번호 중 고정수와 제외수를 뺀 번호 풀에서 보안 난수로 중복 없이 6개를 뽑아 오름차순으로 정렬합니다. 1~5게임을 한 번에 생성할 수 있고, 고정수는 최대 5개, 제외수는 최대 39개까지 선택할 수 있습니다." } },
+    { "@type": "Question", "name": "로또 번호 공에 색깔이 나뉘어 있는 이유는 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "실제 로또 6/45의 공 색 구간을 따라 1~10은 노란색, 11~20은 파란색, 21~30은 빨간색, 31~40은 회색, 41~45는 초록색으로 표시합니다. 번호대가 한눈에 들어오도록 돕는 표시일 뿐 당첨 확률과는 관계가 없습니다." } },
+    { "@type": "Question", "name": "이 도구를 쓰면 로또 당첨 확률이 올라가나요?", "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 로또 6/45에서 나올 수 있는 조합은 8,145,060가지이며 모든 조합의 당첨 확률은 같습니다. 고정수·제외수 설정은 번호를 골라 보는 편의 기능일 뿐이므로 재미와 오락 목적으로만 사용하세요. 구매는 1인당 1회 5,000원 한도 등 관계 법령과 복권 판매처 안내를 따릅니다." } },
+    { "@type": "Question", "name": "제비뽑기와 팀 나누기는 어떻게 공정하게 나뉘나요?", "acceptedAnswer": { "@type": "Answer", "text": "참가자 목록을 보안 난수로 무작위 셔플한 뒤 팀 수만큼 돌아가며 배정하므로 팀 인원 차이가 최대 1명이 됩니다. 제비뽑기(순서) 모드는 참가자 전체의 순서를 무작위로 뽑아 1번부터 차례대로 보여 줍니다." } },
+    { "@type": "Question", "name": "입력한 항목과 기록은 어디에 저장되나요?", "acceptedAnswer": { "@type": "Answer", "text": "서버가 아니라 지금 사용하는 브라우저의 localStorage에만 저장됩니다. 룰렛 항목과 당첨 이력, 로또 생성 기록이 자동 저장되며 다른 기기나 다른 브라우저에서는 보이지 않습니다. 각 기록 영역의 [기록 지우기] 버튼으로 언제든 삭제할 수 있습니다." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">🎯</span>
+      <span>랜덤픽</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#tool">랜덤 도구</a>
+      <a href="guide.html">확률·이용 가이드</a>
+      <a href="#faq">FAQ</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <span class="eyebrow">100% 무료 · 서버 전송 없음 · 회원가입 불필요</span>
+    <h1>랜덤 룰렛·사다리타기·로또 번호 생성기·제비뽑기</h1>
+    <p class="lead">점심 메뉴 고르기부터 회식 벌칙, 사다리타기, 로또 6/45 번호 뽑기, 제비뽑기·팀 나누기까지 한 페이지에서 해결하세요. 모든 추첨은 브라우저 안에서 보안 난수(crypto.getRandomValues)로 공정하게 처리됩니다.</p>
+    <ul class="hero-points">
+      <li>🎡 감속 회전 애니메이션 랜덤 돌림판</li>
+      <li>🪜 사다리타기 2~12명 · 한 명씩/전체 결과</li>
+      <li>🎱 로또 6/45 · 1~5게임 · 고정수·제외수</li>
+      <li>🎁 제비뽑기 · 팀 나누기</li>
+      <li>✓ 설치·회원가입 없음 · 서버 전송 없음</li>
+    </ul>
+  </div>
+</section>
+
+<main class="container">
+
+  <!-- ===== 광고 자리 (AdSense 승인 후 활성화) =====
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4256517596046842" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  ================================================= -->
+
+  <section class="section" id="tool" aria-label="랜덤 도구">
+    <div class="tool-tabs" role="tablist" aria-label="랜덤 도구 선택">
+      <button type="button" class="tool-tab active" role="tab" aria-selected="true" id="tab-roulette" data-tab="roulette"><span class="ico">🎡</span>랜덤 룰렛</button>
+      <button type="button" class="tool-tab" role="tab" aria-selected="false" id="tab-ladder" data-tab="ladder"><span class="ico">🪜</span>사다리타기</button>
+      <button type="button" class="tool-tab" role="tab" aria-selected="false" id="tab-lotto" data-tab="lotto"><span class="ico">🎱</span>로또 6/45</button>
+      <button type="button" class="tool-tab" role="tab" aria-selected="false" id="tab-teams" data-tab="teams"><span class="ico">🎁</span>제비뽑기·팀</button>
+    </div>
+
+    <!-- ================= ① 랜덤 돌림판 ================= -->
+    <div class="tool-panel active" id="panel-roulette" role="tabpanel" aria-labelledby="tab-roulette">
+      <div class="panel-title-row">
+        <h2>① 랜덤 돌림판(룰렛)</h2>
+        <span class="tag">부드러운 감속 회전 · 항목 자유 입력 · 당첨 이력</span>
+      </div>
+      <div class="roulette-layout">
+        <div class="card wheel-col">
+          <div class="wheel-stage">
+            <div class="wheel-pointer" aria-hidden="true"></div>
+            <canvas id="wheelCanvas" width="480" height="480" aria-label="랜덤 돌림판"></canvas>
+          </div>
+          <div class="wheel-result" id="rouletteResult" aria-live="polite">돌리기 버튼을 눌러 시작하세요</div>
+          <button type="button" class="btn btn-primary btn-lg btn-block" id="btnSpin">🎯 돌리기</button>
+        </div>
+
+        <div class="roulette-side">
+          <div class="card pad">
+            <h3>돌림판 항목</h3>
+            <p class="hint">한 줄에 항목 하나씩 입력하세요. (2~24개 · 입력하는 즉시 돌림판에 반영)</p>
+            <textarea id="rouletteItems" rows="8" spellcheck="false" aria-label="돌림판 항목 입력" placeholder="한 줄에 항목 하나씩 입력&#10;예) 치킨&#10;피자&#10;김밥"></textarea>
+            <div class="preset-row" role="group" aria-label="돌림판 프리셋">
+              <button type="button" class="preset-btn" data-preset="lunch">🍚 점심 메뉴</button>
+              <button type="button" class="preset-btn" data-preset="dinner">🍖 회식 메뉴</button>
+              <button type="button" class="preset-btn" data-preset="snack">🍩 간식</button>
+              <button type="button" class="preset-btn" data-preset="penalty">😈 벌칙</button>
+              <button type="button" class="preset-btn" data-preset="todo">✅ 오늘 할 일</button>
+            </div>
+            <p class="warn-text" id="rouletteWarn" hidden></p>
+          </div>
+
+          <div class="card pad">
+            <div class="card-head-row">
+              <h3>당첨 이력</h3>
+              <button type="button" class="btn btn-sm" id="btnClearRouletteHistory">기록 지우기</button>
+            </div>
+            <ol id="rouletteHistory" class="history-list"></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ② 사다리타기 ================= -->
+    <div class="tool-panel" id="panel-ladder" role="tabpanel" aria-labelledby="tab-ladder" hidden>
+      <div class="panel-title-row">
+        <h2>② 사다리타기</h2>
+        <span class="tag">2~12명 · 자동 가로선 · 한 명씩/전체 결과 애니메이션</span>
+      </div>
+      <div class="ladder-layout">
+        <div class="card pad">
+          <div class="card-head-row">
+            <h3>사다리 판</h3>
+            <span class="tag" id="ladderInfoTag">4명 · 자동 생성</span>
+          </div>
+          <div class="ladder-canvas-wrap">
+            <canvas id="ladderCanvas" width="660" height="400" aria-label="사다리타기 판"></canvas>
+          </div>
+          <div class="ladder-actions">
+            <button type="button" class="btn" id="btnLadderNew">🎲 사다리 새로 만들기</button>
+            <div class="inline-control">
+              <select id="ladderPerson" aria-label="한 명씩 실행할 참가자 선택"></select>
+              <button type="button" class="btn btn-soft" id="btnLadderOne">▶ 한 명씩 실행</button>
+            </div>
+            <button type="button" class="btn btn-primary" id="btnLadderAll">▶ 전체 결과 실행</button>
+          </div>
+        </div>
+
+        <div class="ladder-side">
+          <div class="card pad">
+            <div class="card-head-row">
+              <h3>인원 수</h3>
+              <div class="stepper" role="group" aria-label="사다리타기 인원 수">
+                <button type="button" id="ladderMinus" aria-label="인원 줄이기">−</button>
+                <span id="ladderCount" aria-live="polite">4명</span>
+                <button type="button" id="ladderPlus" aria-label="인원 늘리기">+</button>
+              </div>
+            </div>
+            <div class="ladder-input-grid">
+              <div>
+                <h4>참가자 (위)</h4>
+                <div id="ladderNames" class="input-list"></div>
+              </div>
+              <div>
+                <h4>결과 (아래)</h4>
+                <div id="ladderResultsInputs" class="input-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card pad">
+            <div class="card-head-row">
+              <h3>결과</h3>
+            </div>
+            <ul id="ladderResultList" class="ladder-result-list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ③ 로또 6/45 ================= -->
+    <div class="tool-panel" id="panel-lotto" role="tabpanel" aria-labelledby="tab-lotto" hidden>
+      <div class="panel-title-row">
+        <h2>③ 로또 6/45 번호 생성기</h2>
+        <span class="tag">1~5게임 · 고정수·제외수 · 번호대별 색상 공 · 기록 저장</span>
+      </div>
+      <div class="lotto-layout">
+        <div class="card pad">
+          <div class="lotto-controls-row">
+            <div>
+              <span class="ctl-label">게임 수</span>
+              <div class="segmented" id="lottoCountSeg" role="group" aria-label="로또 게임 수">
+                <button type="button" data-count="1">1게임</button>
+                <button type="button" data-count="2">2게임</button>
+                <button type="button" data-count="3">3게임</button>
+                <button type="button" data-count="4">4게임</button>
+                <button type="button" data-count="5" class="active">5게임</button>
+              </div>
+            </div>
+            <div>
+              <span class="ctl-label">번호를 클릭하면</span>
+              <div class="segmented" id="lottoModeSeg" role="group" aria-label="번호 선택 모드">
+                <button type="button" data-mode="fixed" class="active" id="lottoModeFixed">고정수(포함)</button>
+                <button type="button" data-mode="excluded" id="lottoModeExcluded">제외수</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="num-grid" id="numGrid" role="group" aria-label="로또 번호 1~45 선택"></div>
+
+          <div class="lotto-selected">
+            <div class="sel-row">
+              <span class="sel-label sel-fixed">고정수</span>
+              <div class="chips" id="fixedChips"></div>
+            </div>
+            <div class="sel-row">
+              <span class="sel-label sel-excluded">제외수</span>
+              <div class="chips" id="excludedChips"></div>
+            </div>
+          </div>
+
+          <p class="hint" id="lottoHint">번호를 클릭해 고정수(최대 5개) 또는 제외수(최대 39개)를 고른 뒤 번호 생성을 누르세요. 고정수와 제외수는 서로 겹칠 수 없으며, 선택한 번호는 칩을 눌러 해제할 수 있습니다.</p>
+
+          <div class="lotto-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="btnLottoGen">🎱 번호 생성</button>
+            <button type="button" class="btn" id="btnLottoCopy">📋 결과 복사</button>
+            <button type="button" class="btn btn-danger-soft" id="btnLottoReset">선택 초기화</button>
+          </div>
+
+          <div id="lottoResults" class="lotto-results" aria-live="polite">
+            <p class="result-empty">번호 생성 버튼을 누르면 1~5게임 번호가 여기에 표시됩니다.</p>
+          </div>
+        </div>
+
+        <div class="card pad">
+          <div class="card-head-row">
+            <h3>생성 기록</h3>
+            <button type="button" class="btn btn-sm" id="btnLottoClearHistory">기록 지우기</button>
+          </div>
+          <div id="lottoHistory" class="lotto-history"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ④ 제비뽑기 / 팀 나누기 ================= -->
+    <div class="tool-panel" id="panel-teams" role="tabpanel" aria-labelledby="tab-teams" hidden>
+      <div class="panel-title-row">
+        <h2>④ 제비뽑기 · 팀 나누기</h2>
+        <span class="tag">참가자 무작위 배정 · 팀 인원 최대 1명 차이</span>
+      </div>
+      <div class="teams-layout">
+        <div class="card pad">
+          <h3>참가자 목록</h3>
+          <p class="hint">한 줄에 한 명씩 입력하세요. 쉼표(,)로 구분해도 됩니다.</p>
+          <textarea id="teamNames" rows="9" spellcheck="false" aria-label="참가자 목록">김민수
+이서연
+박지훈
+최유진
+정하늘
+강도윤</textarea>
+          <div class="teams-controls-row">
+            <div>
+              <span class="ctl-label">방식</span>
+              <div class="segmented" id="teamModeSeg" role="group" aria-label="제비뽑기 방식">
+                <button type="button" data-mode="team" class="active" id="teamModeTeam">팀 나누기</button>
+                <button type="button" data-mode="draw" id="teamModeDraw">제비뽑기(순서)</button>
+              </div>
+            </div>
+            <div id="teamCountWrap">
+              <span class="ctl-label">팀 수 (2~10팀)</span>
+              <div class="stepper" role="group" aria-label="팀 수">
+                <button type="button" id="teamMinus" aria-label="팀 수 줄이기">−</button>
+                <input type="number" id="teamCount" min="2" max="10" value="3" inputmode="numeric" aria-label="팀 수">
+                <button type="button" id="teamPlus" aria-label="팀 수 늘리기">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="teams-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="btnTeamRun">🎁 팀 나누기</button>
+            <button type="button" class="btn" id="btnTeamCopy">📋 결과 복사</button>
+            <span class="hint" id="teamParseInfo">참가자 6명</span>
+          </div>
+        </div>
+
+        <div class="card pad">
+          <div class="card-head-row">
+            <h3>결과</h3>
+          </div>
+          <div id="teamResult" aria-live="polite">
+            <p class="result-empty">참가자를 입력하고 [팀 나누기]를 누르면 무작위로 팀이 나뉩니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <h2 class="section-title">한 페이지에 담은 랜덤 도구 4종</h2>
+    <p class="section-sub">카드를 누르면 해당 도구로 바로 이동합니다.</p>
+    <div class="feature-grid">
+      <a class="feature-card" href="#tool" data-goto="roulette">
+        <span class="fc-ico">🎡</span>
+        <h3>랜덤 돌림판(룰렛)</h3>
+        <p>Canvas 감속 회전 애니메이션. 항목을 자유롭게 넣거나 점심 메뉴·회식·간식·벌칙 프리셋을 사용하고 당첨 이력을 기록하세요.</p>
+      </a>
+      <a class="feature-card" href="#tool" data-goto="ladder">
+        <span class="fc-ico">🪜</span>
+        <h3>사다리타기</h3>
+        <p>2~12명 인원과 참가자·결과를 입력하면 가로선이 자동으로 생성됩니다. 한 명씩 또는 전체 결과를 애니메이션으로 확인하세요.</p>
+      </a>
+      <a class="feature-card" href="#tool" data-goto="lotto">
+        <span class="fc-ico">🎱</span>
+        <h3>로또 6/45 번호 생성</h3>
+        <p>1~5게임을 한 번에, 고정수·제외수 설정까지. 1~45 번호대별 색상 공으로 표시하고 생성 기록을 저장·복사할 수 있습니다.</p>
+      </a>
+      <a class="feature-card" href="#tool" data-goto="teams">
+        <span class="fc-ico">🎁</span>
+        <h3>제비뽑기·팀 나누기</h3>
+        <p>참가자 목록을 무작위로 섞어 N개 팀으로 공정하게 배정하거나, 제비뽑기로 전체 순서를 뽑습니다.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="guide-cta">
+    <div class="guide-cta">
+      <div>
+        <h2>룰렛·사다리타기·로또 확률이 궁금한가요?</h2>
+        <p>각 도구의 확률 계산 원리, 로또 6/45 등수별 확률과 세금 기초, 공정한 팀 나누기 방법을 정리한 가이드를 읽어 보세요.</p>
+      </div>
+      <a class="btn" href="guide.html">확률·이용 가이드 보기 →</a>
+    </div>
+  </section>
+
+  <!-- ===== 광고 자리 (AdSense 승인 후 활성화) =====
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4256517596046842" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  ================================================= -->
+
+  <section class="section" id="faq">
+    <h2 class="section-title">자주 묻는 질문 (FAQ)</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>랜덤 돌림판(룰렛)은 정말 공정한가요?</summary>
+        <div class="faq-a"><p>각 항목에 정확히 같은 넓이의 칸을 배정하고, 브라우저의 보안 난수(crypto.getRandomValues)로 당첨 칸을 먼저 뽑은 뒤 그 칸에 멈추도록 감속 회전합니다. 항목이 n개이면 각 항목의 당첨 확률은 모두 1/n로 같습니다. 다만 재미와 의사결정 보조를 위한 도구입니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>사다리타기는 몇 명까지 할 수 있고 결과가 겹치지 않나요?</summary>
+        <div class="faq-a"><p>인원 수는 2명부터 12명까지 설정할 수 있습니다. 가로선은 무작위로 자동 생성되며, 한 사람은 반드시 하나의 결과 열에 도착하므로 참가자끼리 결과가 겹치지 않습니다. [한 명씩 실행]으로 선택한 참가자의 경로만 애니메이션으로 보거나 [전체 결과 실행]으로 모든 참가자의 결과를 한 번에 확인할 수 있습니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>로또 6/45 번호 생성기는 어떻게 번호를 뽑나요?</summary>
+        <div class="faq-a"><p>1부터 45까지의 번호 중 고정수와 제외수를 뺀 번호 풀에서 보안 난수로 중복 없이 6개를 뽑아 오름차순으로 정렬합니다. 1~5게임을 한 번에 생성할 수 있고, 고정수는 최대 5개, 제외수는 최대 39개까지 선택할 수 있습니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>로또 번호 공에 색깔이 나뉘어 있는 이유는 무엇인가요?</summary>
+        <div class="faq-a"><p>실제 로또 6/45의 공 색 구간을 따라 1~10은 노란색, 11~20은 파란색, 21~30은 빨간색, 31~40은 회색, 41~45는 초록색으로 표시합니다. 번호대가 한눈에 들어오도록 돕는 표시일 뿐 당첨 확률과는 관계가 없습니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>이 도구를 쓰면 로또 당첨 확률이 올라가나요?</summary>
+        <div class="faq-a"><p>아닙니다. 로또 6/45에서 나올 수 있는 조합은 8,145,060가지이며 모든 조합의 당첨 확률은 같습니다. 고정수·제외수 설정은 번호를 골라 보는 편의 기능일 뿐이므로 재미와 오락 목적으로만 사용하세요. 구매는 1인당 1회 5,000원 한도 등 관계 법령과 복권 판매처 안내를 따릅니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>제비뽑기와 팀 나누기는 어떻게 공정하게 나뉘나요?</summary>
+        <div class="faq-a"><p>참가자 목록을 보안 난수로 무작위 셔플한 뒤 팀 수만큼 돌아가며 배정하므로 팀 인원 차이가 최대 1명이 됩니다. 제비뽑기(순서) 모드는 참가자 전체의 순서를 무작위로 뽑아 1번부터 차례대로 보여 줍니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>입력한 항목과 기록은 어디에 저장되나요?</summary>
+        <div class="faq-a"><p>서버가 아니라 지금 사용하는 브라우저의 localStorage에만 저장됩니다. 룰렛 항목과 당첨 이력, 로또 생성 기록이 자동 저장되며 다른 기기나 다른 브라우저에서는 보이지 않습니다. 각 기록 영역의 [기록 지우기] 버튼으로 언제든 삭제할 수 있습니다.</p></div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">랜덤픽</div>
+        <div>룰렛·사다리타기·로또 번호 생성기·제비뽑기를 한 페이지에 담은 무료 랜덤 도구</div>
+      </div>
+      <nav class="footer-links" aria-label="바닥글 메뉴">
+        <a href="#tool">랜덤 도구</a>
+        <a href="guide.html">확률·이용 가이드</a>
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
+    </div>
+    <div class="footer-note">
+      모든 추첨은 이용자의 브라우저에서 보안 난수로 처리되며 입력한 내용은 서버로 전송되지 않습니다. 룰렛·로또 결과는 재미와 의사결정 보조용이며 당첨을 보장하지 않습니다.<br>
+      © 2026 랜덤픽 · 본 사이트는 Google AdSense 광고를 게재할 수 있습니다.
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

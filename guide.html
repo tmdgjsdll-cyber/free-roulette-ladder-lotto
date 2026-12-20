@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>확률·이용 가이드 — 룰렛 공정성·사다리타기·로또 6/45 확률·세금·팀 나누기 | 랜덤픽</title>
+<meta name="description" content="랜덤 룰렛·사다리타기·로또 6/45·제비뽑기의 확률 원리와 이용 가이드. 룰렛 항목 수별 당첨 확률, 사다리타기 순열 경우의 수, 로또 6/45 등수별 확률(1등 1/8,145,060)과 당첨금·세금 기초, 공정한 팀 나누기 원리, 활용 팁과 주의사항을 정리했습니다.">
+<meta name="keywords" content="랜덤 룰렛 확률, 룰렛 공정성, 사다리타기 원리, 사다리타기 확률, 로또 6/45 확률, 로또 1등 확률 8145060, 로또 등수별 확률, 로또 세금, 제비뽑기 공정, 팀 나누기 방법">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pick.rttp.kr/guide.html">
+<meta name="google-adsense-account" content="ca-pub-4256517596046842">
+<meta property="og:type" content="article">
+<meta property="og:title" content="확률·이용 가이드 — 룰렛·사다리타기·로또 6/45·팀 나누기">
+<meta property="og:description" content="룰렛 항목 수별 확률, 사다리타기 순열, 로또 6/45 등수별 확률과 세금 기초, 공정한 팀 나누기 원리까지 정리한 랜덤픽 가이드.">
+<meta property="og:url" content="https://pick.rttp.kr/guide.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<!-- 애드센스 승인 후 아래 주석을 해제하면 광고가 표시됩니다.
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4256517596046842" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "확률·이용 가이드 — 랜덤 룰렛·사다리타기·로또 6/45·제비뽑기",
+  "description": "랜덤 룰렛의 공정성과 항목 수별 확률, 사다리타기 경우의 수, 로또 6/45 등수별 확률과 세금 기초, 공정한 팀 나누기 방법과 활용 팁.",
+  "inLanguage": "ko",
+  "mainEntityOfPage": "https://pick.rttp.kr/guide.html",
+  "author": { "@type": "Organization", "name": "랜덤픽" },
+  "publisher": { "@type": "Organization", "name": "랜덤픽" }
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">🎯</span>
+      <span>랜덤픽</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html#tool">랜덤 도구</a>
+      <a href="guide.html">확률·이용 가이드</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <span class="eyebrow">가이드</span>
+    <h1>확률·이용 가이드 — 룰렛·사다리타기·로또·제비뽑기</h1>
+    <p class="lead">랜덤픽의 네 가지 도구가 어떤 원리로 결과를 뽑는지, 확률과 경우의 수는 어떻게 되는지, 이용할 때 무엇을 주의하면 좋은지 정리했습니다.</p>
+  </div>
+</section>
+
+<main class="container">
+  <article class="section prose">
+
+    <nav class="toc" aria-label="목차">
+      <strong>목차</strong>
+      <ol>
+        <li><a href="#roulette">랜덤 돌림판(룰렛)의 공정성과 확률</a></li>
+        <li><a href="#ladder">사다리타기 확률과 경우의 수</a></li>
+        <li><a href="#lotto">로또 6/45 당첨 확률과 세금 기초</a></li>
+        <li><a href="#teams">제비뽑기·팀 나누기 공정 배분 원리</a></li>
+        <li><a href="#tips">상황별 활용 팁</a></li>
+        <li><a href="#storage">기록 저장과 개인정보</a></li>
+        <li><a href="#caution">재미로 쓰는 랜덤 도구 — 주의할 점</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="roulette">1. 랜덤 돌림판(룰렛)의 공정성과 확률</h2>
+    <p>랜덤픽의 돌림판은 입력한 항목 수만큼 원을 <strong>정확히 같은 넓이의 부채꼴</strong>로 나눕니다. 항목이 n개라면 각 항목의 칸 넓이는 360° ÷ n으로 모두 같습니다.</p>
+    <p>돌리기 버튼을 누르면 화면의 회전 결과가 먼저 정해지는 것이 아니라, <strong>브라우저의 보안 난수(crypto.getRandomValues)</strong>로 당첨 칸을 먼저 뽑은 뒤, 그 칸의 중앙 부근에서 멈추도록 6~8바퀴를 돌며 부드럽게 감속합니다. 그래서 눈에 보이는 회전 속도나 위치가 특정 항목에 유리하게 작용하지 않습니다.</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>항목 수</th><th>칸 하나의 각도</th><th>항목별 당첨 확률</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2개</td><td class="num">180°</td><td class="num">50%</td></tr>
+          <tr><td>4개</td><td class="num">90°</td><td class="num">25%</td></tr>
+          <tr><td>6개</td><td class="num">60°</td><td class="num">약 16.7%</td></tr>
+          <tr><td>8개</td><td class="num">45°</td><td class="num">12.5%</td></tr>
+          <tr><td>10개</td><td class="num">36°</td><td class="num">10%</td></tr>
+          <tr><td>24개</td><td class="num">15°</td><td class="num">약 4.2%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>같은 이름을 두 번 넣으면</strong> 같은 항목이 두 칸을 차지하므로 당첨 확률이 두 배가 됩니다. 원하지 않으면 중복 항목을 지우세요.</li>
+      <li><strong>항목은 2~24개</strong>까지 사용할 수 있습니다. 항목을 바꾸면 칸의 넓이와 확률도 즉시 다시 계산됩니다.</li>
+      <li>점심 메뉴·회식 메뉴·간식·벌칙·오늘 할 일 프리셋을 제공하며, 항목 입력 칸에서 자유롭게 고칠 수 있습니다.</li>
+      <li>당첨 이력은 최근 50개까지 기록되며, 같은 항목이 연속으로 나오는 것도 정상적인 무작위 결과입니다.</li>
+    </ul>
+
+    <h2 id="ladder">2. 사다리타기 확률과 경우의 수</h2>
+    <p>사다리타기는 위의 참가자 n명이 아래의 결과 n개에 <strong>한 명당 하나씩, 겹치지 않게</strong> 도착하는 구조입니다. 참가자와 결과를 짝지을 수 있는 방법의 수는 n! (n 팩토리얼)가지입니다.</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>인원 수</th><th>가능한 결과 조합(순열)의 수</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2명</td><td class="num">2가지</td></tr>
+          <tr><td>4명</td><td class="num">24가지</td></tr>
+          <tr><td>6명</td><td class="num">720가지</td></tr>
+          <tr><td>8명</td><td class="num">40,320가지</td></tr>
+          <tr><td>10명</td><td class="num">3,628,800가지</td></tr>
+          <tr><td>12명</td><td class="num">479,001,600가지</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>가로선은 각 행마다 서로 이웃하지 않게 무작위로 배치되며, 사다리를 새로 만들 때마다 보안 난수로 다시 생성됩니다.</li>
+      <li>어떤 가로선 배치에서도 한 사람은 결과 열 하나에만 도착하므로 <strong>참가자끼리 결과가 겹치지 않습니다</strong>.</li>
+      <li>가로선을 무작위 확률로 배치하기 때문에 모든 순열이 정확히 같은 확률로 나오는 것은 아니지만, 특정 참가자에게 유리하도록 편향되지는 않습니다. 더 균등한 배분이 필요하면 ④ 제비뽑기·팀 나누기 기능을 사용하세요.</li>
+      <li><strong>[한 명씩 실행]</strong>은 선택한 참가자의 경로만 따라가며 결과를 보여 주고, <strong>[전체 결과 실행]</strong>은 모든 참가자의 경로를 한 번에 애니메이션으로 보여 줍니다.</li>
+      <li>인원 수는 2~12명까지, 참가자 이름과 결과 문구(예: 1등, 꽝, 커피, 당번)는 자유롭게 바꿀 수 있습니다.</li>
+    </ul>
+
+    <h2 id="lotto">3. 로또 6/45 당첨 확률과 세금 기초</h2>
+    <p>로또 6/45는 1부터 45까지의 번호 중 6개를 고르는 게임입니다. 가능한 조합의 수는 45C6 = <strong>8,145,060가지</strong>이며, 어떤 조합을 골라도 당첨 확률은 모두 같습니다.</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>등수</th><th>조건</th><th>조합 수</th><th>확률</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1등</strong></td><td>6개 번호 모두 일치</td><td class="num">1</td><td class="num">1 / 8,145,060</td></tr>
+          <tr><td><strong>2등</strong></td><td>5개 일치 + 보너스 번호 일치</td><td class="num">6</td><td class="num">1 / 1,357,510</td></tr>
+          <tr><td><strong>3등</strong></td><td>5개 일치</td><td class="num">234</td><td class="num">1 / 34,808</td></tr>
+          <tr><td><strong>4등</strong></td><td>4개 일치</td><td class="num">11,115</td><td class="num">1 / 733</td></tr>
+          <tr><td><strong>5등</strong></td><td>3개 일치</td><td class="num">182,780</td><td class="num">1 / 45</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>고정수·제외수를 써도 확률이 올라갈까요?</h3>
+    <p>아니요. 고정수(포함)와 제외수는 번호를 고르는 편의 기능일 뿐입니다. 예를 들어 7을 고정수로 넣으면 7이 포함된 조합들 중에서만 뽑히지만, 그 조합 각각의 당첨 확률은 여전히 1/8,145,060입니다. 이 도구는 고정수(최대 5개)와 제외수(최대 39개)를 뺀 번호 풀에서 보안 난수로 중복 없이 6개를 뽑아 오름차순으로 정렬합니다.</p>
+    <h3>번호대별 공 색상</h3>
+    <ul>
+      <li><strong>1~10</strong> 노란색 · <strong>11~20</strong> 파란색 · <strong>21~30</strong> 빨간색 · <strong>31~40</strong> 회색 · <strong>41~45</strong> 초록색</li>
+      <li>실제 로또 6/45 공의 색 구간을 따라 번호대를 한눈에 보기 쉽게 표시한 것이며, 확률과는 관계가 없습니다.</li>
+    </ul>
+    <h3>당첨금과 세금 기초</h3>
+    <ul>
+      <li>4등 5만 원, 5등 5천 원은 고정 당첨금이며, 1~3등은 해당 회차 판매량과 당첨 조합 수에 따라 나뉩니다. 3등은 보통 100만 원대 후반 수준입니다.</li>
+      <li>당첨금이 일정 금액(현재 200만 원 초과분)을 넘으면 기타소득세 등이 원천징수되며, 3억 원을 초과하는 부분에는 더 높은 세율이 적용됩니다. 비과세 기준과 세율은 법령 개정에 따라 달라질 수 있으므로 수령 전 동행복권과 국세청 안내를 확인하세요.</li>
+      <li>당첨금 지급 기한은 해당 회차 지급 개시일부터 1년이며, 마지막 날이 휴일이면 다음 영업일까지입니다.</li>
+      <li>로또 구매는 현행 기준 1인당 1회 5,000원 한도(1게임 1,000원 × 최대 5게임)이며, 19세 미만은 구매할 수 없습니다. 세부 규정은 판매처 안내를 따르세요.</li>
+    </ul>
+
+    <h2 id="teams">4. 제비뽑기·팀 나누기 공정 배분 원리</h2>
+    <p>제비뽑기·팀 나누기 기능은 참가자 목록을 그대로 순서대로 나누지 않고, 먼저 <strong>보안 난수로 무작위 셔플(Fisher-Yates)</strong>한 뒤 팀 수만큼 돌아가며 배정합니다.</p>
+    <ul>
+      <li><strong>팀 인원 차이 최대 1명</strong> — 예를 들어 7명을 3팀으로 나누면 3명·2명·2명처럼 인원이 최대 1명만 차이 납니다.</li>
+      <li><strong>제비뽑기(순서) 모드</strong> — 참가자 전체의 순서를 무작위로 뽑아 1번부터 차례대로 보여 줍니다. 발표 순서, 청소 당번, 게임 순서 정하기에 좋습니다.</li>
+      <li><strong>팀 수</strong> — 참가자 수와 관계없이 2~10팀까지 고를 수 있으며, 참가자보다 팀이 많아지지 않도록 자동으로 조정됩니다.</li>
+      <li>결과는 [결과 복사] 버튼으로 텍스트로 복사해 메신저나 문서에 바로 붙여넣을 수 있습니다.</li>
+    </ul>
+
+    <h2 id="tips">5. 상황별 활용 팁</h2>
+    <ul>
+      <li><strong>점심 메뉴 고르기</strong> — 룰렛에 회사·학교 주변 메뉴를 넣고 ‘점심 메뉴’ 프리셋을 활용하세요. 항목이 10개면 하나당 10%씩 공평합니다.</li>
+      <li><strong>회식 벌칙·게임</strong> — ‘벌칙’ 프리셋에 팀원이 정한 벌칙을 넣어 돌리거나, 사다리타기 결과 칸에 벌칙을 적어 한 명씩 실행해 보세요.</li>
+      <li><strong>발표 순서·모둠 편성</strong> — 제비뽑기(순서)와 팀 나누기를 사용하면 회의가 길어지지 않고 결과도 공평합니다.</li>
+      <li><strong>로또 번호 참고용</strong> — 1~5게임을 한 번에 생성해 기록으로 남기고 복사해 둘 수 있습니다. 어디까지나 오락용으로 즐기세요.</li>
+      <li><strong>모바일에서도 사용</strong> — 스마트폰 브라우저에서도 돌림판·사다리·번호 선택이 터치로 동작합니다.</li>
+    </ul>
+
+    <h2 id="storage">6. 기록 저장과 개인정보</h2>
+    <ul>
+      <li>모든 추첨은 이용자의 브라우저 안에서만 처리되며, 입력한 항목이나 결과가 서버로 전송되지 않습니다.</li>
+      <li>룰렛 항목과 당첨 이력, 로또 생성 기록은 지금 사용하는 브라우저의 localStorage에만 자동 저장됩니다. 다른 기기나 다른 브라우저에서는 보이지 않습니다.</li>
+      <li>저장된 기록은 각 도구의 [기록 지우기] 버튼으로 언제든 삭제할 수 있고, 시크릿(비공개) 모드에서는 창을 닫으면 함께 사라집니다.</li>
+      <li>사다리타기 참가자 이름·결과 문구와 제비뽑기 참가자 목록은 저장되지 않으므로 페이지를 새로고침하면 초기값으로 돌아갑니다.</li>
+    </ul>
+
+    <h2 id="caution">7. 재미로 쓰는 랜덤 도구 — 주의할 점</h2>
+    <div class="callout-warn">
+      랜덤픽은 재미와 의사결정 보조를 위한 무료 도구입니다. 로또 번호 생성 결과는 당첨을 보장하지 않으며, 도박·베팅 등 금전적 이익을 위한 용도로 사용하지 마세요. 로또 구매는 19세 이상만 가능하며 본인의 책임 아래 이용해야 합니다.
+    </div>
+    <ul>
+      <li>중요한 계약·법적 절차·금전 거래의 공식 추첨에는 기관이 정한 공식 절차를 이용하세요.</li>
+      <li>무작위 결과는 매번 달라지므로, 특정 결과가 나올 때까지 반복해서 돌리는 것은 통계적으로 아무 의미가 없습니다.</li>
+      <li>사다리타기·룰렛 결과에 이의가 있을 때는 [사다리 새로 만들기] 또는 다시 돌리기로 재추첨하세요.</li>
+    </ul>
+
+    <div class="callout">바로 사용해 보세요: <a href="index.html#tool"><strong>랜덤 도구로 이동 →</strong></a></div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">랜덤픽</div>
+        <div>룰렛·사다리타기·로또 번호 생성기·제비뽑기를 한 페이지에 담은 무료 랜덤 도구</div>
+      </div>
+      <nav class="footer-links" aria-label="바닥글 메뉴">
+        <a href="index.html#tool">랜덤 도구</a>
+        <a href="guide.html">확률·이용 가이드</a>
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
+    </div>
+    <div class="footer-note">
+      모든 추첨은 이용자의 브라우저에서 보안 난수로 처리되며 입력한 내용은 서버로 전송되지 않습니다.<br>
+      © 2026 랜덤픽 · 본 사이트는 Google AdSense 광고를 게재할 수 있습니다.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
