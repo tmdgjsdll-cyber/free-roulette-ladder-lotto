@@ -9,6 +9,8 @@
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function t(key, vars) { return (window.RTTP_I18N ? window.RTTP_I18N.t(key, vars) : key); }
+  function isEn() { return !!(window.RTTP_I18N && window.RTTP_I18N.lang === 'en'); }
 
   // 브라우저 보안 난수 (crypto.getRandomValues) 기반 0 이상 max 미만 정수
   function randInt(max) {
@@ -88,7 +90,7 @@
   }
   function copyTextWithToast(text, okMessage) {
     copyToClipboard(text).then(function (ok) {
-      toast(ok ? okMessage : '복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+      toast(ok ? okMessage : t('복사에 실패했습니다. 직접 선택해 복사해 주세요.'));
     });
   }
 
@@ -156,8 +158,27 @@
     }
   };
 
+  var ROULETTE_PRESET_ITEMS_EN = {
+    lunch: ['Kimchi stew', 'Doenjang stew', 'Bibimbap', 'Kalguksu noodles', 'Pork cutlet', 'Spicy pork', 'Sushi', 'Salad', 'Burger', 'Gukbap'],
+    dinner: ['Samgyeopsal', 'Fried chicken', 'Jokbal', 'Gopchang', 'Sashimi', 'BBQ restaurant', 'Pojangmacha', 'Izakaya', 'Lamb skewers', 'Braised seafood'],
+    snack: ['Bungeoppang', 'Hotteok', 'Ice cream', 'Cake', 'Fruit', 'Coffee', 'Tteokbokki', 'Hot dog', 'Cookie', 'Yogurt'],
+    penalty: ['Buy coffee', 'Sing a verse', 'Do the dishes', 'Clean up', '5-min massage', 'Dare call', 'Go for a drive', 'Buy lunch'],
+    todo: ['Take a walk', 'Read 30 min', 'Tidy room', 'Work out 20 min', 'Sleep early', 'Drink 2L water', 'Rest', 'Watch a movie']
+  };
+  var ROULETTE_DEFAULT_KO = ['치킨', '피자', '김밥', '떡볶이', '돈까스', '라면', '초밥', '국밥'];
+  var ROULETTE_DEFAULT_EN = ['Chicken', 'Pizza', 'Gimbap', 'Tteokbokki', 'Pork cutlet', 'Ramen', 'Sushi', 'Gukbap'];
+
+  function defaultRouletteItems() {
+    return (isEn() ? ROULETTE_DEFAULT_EN : ROULETTE_DEFAULT_KO).slice();
+  }
+
+  function presetItems(key) {
+    if (isEn() && ROULETTE_PRESET_ITEMS_EN[key]) return ROULETTE_PRESET_ITEMS_EN[key].slice();
+    return ROULETTE_PRESETS[key].items.slice();
+  }
+
   var roulette = {
-    items: ['치킨', '피자', '김밥', '떡볶이', '돈까스', '라면', '초밥', '국밥'],
+    items: defaultRouletteItems(),
     rotation: 0,
     spinning: false,
     history: []
@@ -202,7 +223,7 @@
       ctx.font = '700 18px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('항목을 2개 이상 입력하세요', cx, cy - 80);
+      ctx.fillText(t('항목을 2개 이상 입력하세요'), cx, cy - 80);
       return;
     }
 
@@ -253,14 +274,14 @@
     var btn = $('#btnSpin');
     if (!btn || roulette.spinning) return;
     btn.disabled = roulette.items.length < 2;
-    btn.textContent = '🎯 돌리기';
+    btn.textContent = t('🎯 돌리기');
   }
 
   function setSpinUi(spinning) {
     roulette.spinning = spinning;
     var btn = $('#btnSpin');
     btn.disabled = spinning || roulette.items.length < 2;
-    btn.textContent = spinning ? '돌아가는 중…' : '🎯 돌리기';
+    btn.textContent = spinning ? t('돌아가는 중…') : t('🎯 돌리기');
     if (rouletteItemsEl) rouletteItemsEl.disabled = spinning;
     $$('.preset-btn').forEach(function (b) { b.disabled = spinning; });
     $('#btnClearRouletteHistory').disabled = spinning;
@@ -273,7 +294,7 @@
     if (!roulette.history.length) {
       var empty = document.createElement('li');
       empty.className = 'history-empty';
-      empty.textContent = '아직 당첨 기록이 없습니다. 돌림판을 돌려 보세요!';
+      empty.textContent = t('아직 당첨 기록이 없습니다. 돌림판을 돌려 보세요!');
       list.appendChild(empty);
       return;
     }
@@ -312,7 +333,7 @@
     if (roulette.spinning) return;
     var items = roulette.items;
     if (items.length < 2) {
-      toast('항목을 2개 이상 입력해 주세요.');
+      toast(t('항목을 2개 이상 입력해 주세요.'));
       return;
     }
     var n = items.length;
@@ -328,7 +349,7 @@
     var finalRot = finalBase + k * Math.PI * 2;
 
     var resultEl = $('#rouletteResult');
-    resultEl.textContent = '돌림판이 돌아가는 중…';
+    resultEl.textContent = t('돌림판이 돌아가는 중…');
     resultEl.classList.remove('is-win');
     setSpinUi(true);
 
@@ -376,11 +397,11 @@
       var warn = $('#rouletteWarn');
       if (lines.length > 24) {
         warn.hidden = false;
-        warn.textContent = '항목은 최대 24개까지 사용할 수 있습니다. 앞의 24개만 돌림판에 표시됩니다.';
+        warn.textContent = t('항목은 최대 24개까지 사용할 수 있습니다. 앞의 24개만 돌림판에 표시됩니다.');
         lines = lines.slice(0, 24);
       } else if (lines.length < 2) {
         warn.hidden = false;
-        warn.textContent = '돌림판을 돌리려면 항목을 2개 이상 입력해 주세요.';
+        warn.textContent = t('돌림판을 돌리려면 항목을 2개 이상 입력해 주세요.');
       } else {
         warn.hidden = true;
         warn.textContent = '';
@@ -394,9 +415,10 @@
     $$('.preset-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         if (roulette.spinning) return;
-        var preset = ROULETTE_PRESETS[btn.getAttribute('data-preset')];
+        var presetKey = btn.getAttribute('data-preset');
+        var preset = ROULETTE_PRESETS[presetKey];
         if (!preset) return;
-        roulette.items = preset.items.slice();
+        roulette.items = presetItems(presetKey);
         rouletteItemsEl.value = roulette.items.join('\n');
         var warn = $('#rouletteWarn');
         warn.hidden = true;
@@ -404,7 +426,7 @@
         drawWheel(roulette.rotation);
         updateSpinEnabled();
         saveRoulette();
-        toast('「' + preset.label + '」 프리셋을 넣었습니다.');
+        toast(t('「{label}」 프리셋을 넣었습니다.', { label: t(preset.label) }));
       });
     });
 
@@ -413,21 +435,27 @@
 
     $('#btnClearRouletteHistory').addEventListener('click', function () {
       if (roulette.spinning) return;
-      if (!roulette.history.length) { toast('지울 당첨 이력이 없습니다.'); return; }
+      if (!roulette.history.length) { toast(t('지울 당첨 이력이 없습니다.')); return; }
       roulette.history = [];
       renderRouletteHistory();
       saveRoulette();
-      toast('당첨 이력을 지웠습니다.');
+      toast(t('당첨 이력을 지웠습니다.'));
     });
   }
 
   /* ================= ② 사다리타기 ================= */
 
   var ladderCanvas, lctx;
+  function playerDefault(i) { return t('참가자 {n}', { n: i + 1 }); }
+  function resultDefault(i) { return t('결과 {n}', { n: i + 1 }); }
+  function isDefaultLabel(v, i) {
+    return v === ('참가자 ' + (i + 1)) || v === ('결과 ' + (i + 1)) || v === ('Player ' + (i + 1)) || v === ('Result ' + (i + 1));
+  }
+
   var ladder = {
     count: 4,
-    names: ['참가자 1', '참가자 2', '참가자 3', '참가자 4'],
-    results: ['결과 1', '결과 2', '결과 3', '결과 4'],
+    names: [playerDefault(0), playerDefault(1), playerDefault(2), playerDefault(3)],
+    results: [resultDefault(0), resultDefault(1), resultDefault(2), resultDefault(3)],
     rows: 0,
     rungs: [],
     revealed: {},
@@ -436,11 +464,11 @@
 
   function displayName(i) {
     var v = (ladder.names[i] || '').trim();
-    return v || ('참가자 ' + (i + 1));
+    return v || playerDefault(i);
   }
   function displayResult(i) {
     var v = (ladder.results[i] || '').trim();
-    return v || ('결과 ' + (i + 1));
+    return v || resultDefault(i);
   }
 
   function computeMapping(rungs, n) {
@@ -620,7 +648,7 @@
     if (!keys.length) {
       var empty = document.createElement('li');
       empty.className = 'result-empty';
-      empty.textContent = '‘한 명씩 실행’ 또는 ‘전체 결과 실행’을 누르면 참가자별 결과가 표시됩니다.';
+      empty.textContent = t('‘한 명씩 실행’ 또는 ‘전체 결과 실행’을 누르면 참가자별 결과가 표시됩니다.');
       list.appendChild(empty);
       return;
     }
@@ -655,7 +683,7 @@
       all.style.background = '#e3f7f0';
       all.style.color = '#0b6f54';
       all.style.fontWeight = '700';
-      all.textContent = '모든 참가자의 결과가 나왔습니다.';
+      all.textContent = t('모든 참가자의 결과가 나왔습니다.');
       list.appendChild(all);
     }
   }
@@ -706,8 +734,8 @@
   }
 
   function updateLadderInfo() {
-    $('#ladderCount').textContent = ladder.count + '명';
-    $('#ladderInfoTag').textContent = ladder.count + '명 · 자동 생성';
+    $('#ladderCount').textContent = t('{n}명', { n: ladder.count });
+    $('#ladderInfoTag').textContent = t('{n}명 · 자동 생성', { n: ladder.count });
   }
 
   function renderLadderInputs() {
@@ -721,8 +749,8 @@
         ni.type = 'text';
         ni.id = 'ladderName' + idx;
         ni.value = ladder.names[idx] || '';
-        ni.placeholder = '참가자 ' + (idx + 1);
-        ni.setAttribute('aria-label', '참가자 ' + (idx + 1) + ' 이름');
+        ni.placeholder = t('참가자 {n}', { n: idx + 1 });
+        ni.setAttribute('aria-label', t('참가자 {n} 이름', { n: idx + 1 }));
         ni.addEventListener('input', function () {
           ladder.names[idx] = ni.value;
           var opt = $('#ladderPerson').querySelector('option[value="' + idx + '"]');
@@ -736,8 +764,8 @@
         ri.type = 'text';
         ri.id = 'ladderResultLabel' + idx;
         ri.value = ladder.results[idx] || '';
-        ri.placeholder = '결과 ' + (idx + 1);
-        ri.setAttribute('aria-label', '결과 ' + (idx + 1) + ' 이름');
+        ri.placeholder = t('결과 {n}', { n: idx + 1 });
+        ri.setAttribute('aria-label', t('결과 {n} 이름', { n: idx + 1 }));
         ri.addEventListener('input', function () {
           ladder.results[idx] = ri.value;
           renderLadder();
@@ -765,8 +793,8 @@
     var oldCount = ladder.count;
     if (n > oldCount) {
       for (var i = oldCount; i < n; i++) {
-        ladder.names[i] = '참가자 ' + (i + 1);
-        ladder.results[i] = '결과 ' + (i + 1);
+        ladder.names[i] = playerDefault(i);
+        ladder.results[i] = resultDefault(i);
       }
     } else {
       ladder.names.length = n;
@@ -815,9 +843,9 @@
       for (var i = 0; i < n; i++) {
         var local = (now - startTime - i * stagger) / duration;
         if (local < 0) { traces.push({ person: i, progress: 0 }); allDone = false; continue; }
-        var t = Math.min(1, local);
-        if (t < 1) allDone = false;
-        traces.push({ person: i, progress: 1 - Math.pow(1 - t, 3) });
+        var prog = Math.min(1, local);
+        if (prog < 1) allDone = false;
+        traces.push({ person: i, progress: 1 - Math.pow(1 - prog, 3) });
       }
       renderLadder(traces);
       if (!allDone) {
@@ -828,7 +856,7 @@
       setLadderBusy(false);
       renderLadder();
       renderLadderResults();
-      toast('전체 결과가 나왔습니다.');
+      toast(t('전체 결과가 나왔습니다.'));
     }
     window.requestAnimationFrame(frame);
   }
@@ -845,7 +873,7 @@
     $('#btnLadderNew').addEventListener('click', function () {
       if (ladder.animating) return;
       generateLadder();
-      toast('사다리 가로선을 새로 만들었습니다.');
+      toast(t('사다리 가로선을 새로 만들었습니다.'));
     });
     $('#btnLadderOne').addEventListener('click', function () {
       if (ladder.animating) return;
@@ -896,7 +924,7 @@
         b.setAttribute('data-n', String(num));
         b.textContent = String(num);
         b.setAttribute('aria-pressed', 'false');
-        b.setAttribute('aria-label', num + '번');
+        b.setAttribute('aria-label', t('{n}번', { n: num }));
         b.addEventListener('click', function () { toggleLottoNumber(num); });
         grid.appendChild(b);
         numButtons[num] = b;
@@ -918,7 +946,7 @@
       chip.type = 'button';
       chip.className = 'chip chip-' + kind;
       chip.setAttribute('data-n', String(n));
-      chip.setAttribute('aria-label', (kind === 'fixed' ? '고정수 ' : '제외수 ') + n + ' 제거');
+      chip.setAttribute('aria-label', kind === 'fixed' ? t('고정수 {n} 제거', { n: n }) : t('제외수 {n} 제거', { n: n }));
       chip.textContent = n + ' ×';
       chip.addEventListener('click', function () {
         removeFromArr(kind === 'fixed' ? lotto.fixed : lotto.excluded, n);
@@ -937,10 +965,10 @@
       b.classList.toggle('in-fixed', inF);
       b.classList.toggle('in-excluded', inE);
       b.setAttribute('aria-pressed', (inF || inE) ? 'true' : 'false');
-      b.setAttribute('aria-label', n + '번' + (inF ? ' (고정수)' : inE ? ' (제외수)' : ''));
+      b.setAttribute('aria-label', inF ? t('{n}번 (고정수)', { n: n }) : inE ? t('{n}번 (제외수)', { n: n }) : t('{n}번', { n: n }));
     }
-    renderChipSet($('#fixedChips'), lotto.fixed, 'fixed', '선택 없음');
-    renderChipSet($('#excludedChips'), lotto.excluded, 'excluded', '선택 없음');
+    renderChipSet($('#fixedChips'), lotto.fixed, 'fixed', t('선택 없음'));
+    renderChipSet($('#excludedChips'), lotto.excluded, 'excluded', t('선택 없음'));
     $$('#lottoCountSeg button').forEach(function (b) {
       var on = Number(b.getAttribute('data-count')) === lotto.count;
       b.classList.toggle('active', on);
@@ -958,7 +986,7 @@
       if (inArr(lotto.fixed, num)) {
         removeFromArr(lotto.fixed, num);
       } else {
-        if (lotto.fixed.length >= 5) { toast('고정수는 최대 5개까지 선택할 수 있습니다.'); return; }
+        if (lotto.fixed.length >= 5) { toast(t('고정수는 최대 5개까지 선택할 수 있습니다.')); return; }
         removeFromArr(lotto.excluded, num);
         lotto.fixed.push(num);
         lotto.fixed.sort(function (a, b) { return a - b; });
@@ -967,7 +995,7 @@
       if (inArr(lotto.excluded, num)) {
         removeFromArr(lotto.excluded, num);
       } else {
-        if (lotto.excluded.length >= 39) { toast('제외수는 최대 39개까지 선택할 수 있습니다.'); return; }
+        if (lotto.excluded.length >= 39) { toast(t('제외수는 최대 39개까지 선택할 수 있습니다.')); return; }
         removeFromArr(lotto.fixed, num);
         lotto.excluded.push(num);
         lotto.excluded.sort(function (a, b) { return a - b; });
@@ -984,7 +1012,7 @@
   }
 
   function gamesToText(games) {
-    return games.map(function (g, i) { return (i + 1) + '게임 ' + g.join(' '); }).join('\n');
+    return games.map(function (g, i) { return t('{n}게임 {nums}', { n: i + 1, nums: g.join(' ') }); }).join('\n');
   }
 
   function generateLotto() {
@@ -996,7 +1024,7 @@
       if (!inArr(fixed, n) && !inArr(excluded, n)) pool.push(n);
     }
     if (pool.length < need || need < 1) {
-      toast('선택한 번호가 너무 많아 6개를 만들 수 없습니다.');
+      toast(t('선택한 번호가 너무 많아 6개를 만들 수 없습니다.'));
       return;
     }
     var games = [];
@@ -1016,7 +1044,7 @@
     storageSet('randpick:lotto:history', lotto.history);
     renderLottoResults();
     renderLottoHistory();
-    toast(lotto.count + '게임 번호를 생성했습니다.');
+    toast(t('{n}게임 번호를 생성했습니다.', { n: lotto.count }));
   }
 
   function renderLottoResults() {
@@ -1025,7 +1053,7 @@
     if (!lotto.last || !lotto.last.length) {
       var p = document.createElement('p');
       p.className = 'result-empty';
-      p.textContent = '번호 생성 버튼을 누르면 1~5게임 번호가 여기에 표시됩니다.';
+      p.textContent = t('번호 생성 버튼을 누르면 1~5게임 번호가 여기에 표시됩니다.');
       box.appendChild(p);
       return;
     }
@@ -1036,7 +1064,7 @@
       row.setAttribute('data-numbers', g.join(','));
       var label = document.createElement('span');
       label.className = 'game-label';
-      label.textContent = (i + 1) + '게임';
+      label.textContent = t('{n}게임', { n: i + 1 });
       var balls = document.createElement('div');
       balls.className = 'balls';
       g.forEach(function (n) {
@@ -1054,7 +1082,7 @@
     if (!lotto.history.length) {
       var p = document.createElement('p');
       p.className = 'history-empty';
-      p.textContent = '아직 생성 기록이 없습니다. 번호를 생성하면 여기에 저장됩니다.';
+      p.textContent = t('아직 생성 기록이 없습니다. 번호를 생성하면 여기에 저장됩니다.');
       box.appendChild(p);
       return;
     }
@@ -1065,13 +1093,13 @@
       head.className = 'history-entry-head';
       var time = document.createElement('span');
       time.className = 'history-entry-time';
-      time.textContent = formatDateTime(entry.time) + ' · ' + entry.games.length + '게임';
+      time.textContent = formatDateTime(entry.time) + ' · ' + t('{n}게임', { n: entry.games.length });
       var copyBtn = document.createElement('button');
       copyBtn.type = 'button';
       copyBtn.className = 'btn btn-sm';
-      copyBtn.textContent = '📋 복사';
+      copyBtn.textContent = t('📋 복사');
       copyBtn.addEventListener('click', function () {
-        copyTextWithToast(gamesToText(entry.games), entry.games.length + '게임 번호를 복사했습니다.');
+        copyTextWithToast(gamesToText(entry.games), t('{n}게임 번호를 복사했습니다.', { n: entry.games.length }));
       });
       head.appendChild(time);
       head.appendChild(copyBtn);
@@ -1084,7 +1112,7 @@
         gr.className = 'history-entry-game';
         var gl = document.createElement('span');
         gl.className = 'gl';
-        gl.textContent = (gi + 1) + '게임';
+        gl.textContent = t('{n}게임', { n: gi + 1 });
         gr.appendChild(gl);
         g.forEach(function (n) { gr.appendChild(makeBall(n, 'ball-sm')); });
         gamesBox.appendChild(gr);
@@ -1123,21 +1151,21 @@
 
     $('#btnLottoGen').addEventListener('click', generateLotto);
     $('#btnLottoCopy').addEventListener('click', function () {
-      if (!lotto.last || !lotto.last.length) { toast('먼저 번호를 생성해 주세요.'); return; }
-      copyTextWithToast(gamesToText(lotto.last), lotto.last.length + '게임 번호를 복사했습니다.');
+      if (!lotto.last || !lotto.last.length) { toast(t('먼저 번호를 생성해 주세요.')); return; }
+      copyTextWithToast(gamesToText(lotto.last), t('{n}게임 번호를 복사했습니다.', { n: lotto.last.length }));
     });
     $('#btnLottoReset').addEventListener('click', function () {
       lotto.fixed = [];
       lotto.excluded = [];
       updateLottoUi();
-      toast('고정수·제외수 선택을 초기화했습니다.');
+      toast(t('고정수·제외수 선택을 초기화했습니다.'));
     });
     $('#btnLottoClearHistory').addEventListener('click', function () {
-      if (!lotto.history.length) { toast('지울 생성 기록이 없습니다.'); return; }
+      if (!lotto.history.length) { toast(t('지울 생성 기록이 없습니다.')); return; }
       lotto.history = [];
       storageSet('randpick:lotto:history', lotto.history);
       renderLottoHistory();
-      toast('로또 생성 기록을 지웠습니다.');
+      toast(t('로또 생성 기록을 지웠습니다.'));
     });
 
     updateLottoUi();
@@ -1155,7 +1183,7 @@
 
   function updateTeamInfo() {
     var names = parseTeamNames();
-    $('#teamParseInfo').textContent = '참가자 ' + names.length + '명';
+    $('#teamParseInfo').textContent = t('참가자 {n}명', { n: names.length });
     var countInput = $('#teamCount');
     var maxTeams = Math.min(10, Math.max(2, names.length));
     countInput.max = String(maxTeams);
@@ -1173,7 +1201,7 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     $('#teamCountWrap').hidden = teamState.mode !== 'team';
-    $('#btnTeamRun').textContent = teamState.mode === 'team' ? '🎁 팀 나누기' : '🎏 순서 뽑기';
+    $('#btnTeamRun').textContent = teamState.mode === 'team' ? t('🎁 팀 나누기') : t('🎏 순서 뽑기');
     teamState.last = null;
     renderTeamsResult();
   }
@@ -1186,8 +1214,8 @@
       var p = document.createElement('p');
       p.className = 'result-empty';
       p.textContent = teamState.mode === 'team'
-        ? '참가자를 입력하고 [팀 나누기]를 누르면 무작위로 팀이 나뉩니다.'
-        : '참가자를 입력하고 [순서 뽑기]를 누르면 제비뽑기 순서가 여기에 표시됩니다.';
+        ? t('참가자를 입력하고 [팀 나누기]를 누르면 무작위로 팀이 나뉩니다.')
+        : t('참가자를 입력하고 [순서 뽑기]를 누르면 제비뽑기 순서가 여기에 표시됩니다.');
       box.appendChild(p);
       return;
     }
@@ -1225,7 +1253,7 @@
       nm.textContent = team.name;
       var sz = document.createElement('span');
       sz.className = 'team-size';
-      sz.textContent = team.members.length + '명';
+      sz.textContent = t('{n}명', { n: team.members.length });
       head.appendChild(nm);
       head.appendChild(sz);
       var members = document.createElement('div');
@@ -1246,13 +1274,13 @@
   function runTeams() {
     var names = parseTeamNames();
     if (names.length < 2) {
-      toast('참가자를 2명 이상 입력해 주세요.');
+      toast(t('참가자를 2명 이상 입력해 주세요.'));
       return;
     }
     if (teamState.mode === 'draw') {
       teamState.last = { mode: 'draw', order: shuffle(names), at: Date.now() };
       renderTeamsResult();
-      toast('제비뽑기 순서를 뽑았습니다.');
+      toast(t('제비뽑기 순서를 뽑았습니다.'));
       return;
     }
     var countInput = $('#teamCount');
@@ -1267,25 +1295,25 @@
     shuffled.forEach(function (name, idx) { groups[idx % k].push(name); });
     teamState.last = {
       mode: 'team',
-      teams: groups.map(function (members, i) { return { name: (i + 1) + '팀', members: members }; }),
+      teams: groups.map(function (members, i) { return { name: t('{n}팀', { n: i + 1 }), members: members }; }),
       at: Date.now()
     };
     renderTeamsResult();
-    toast(names.length + '명을 ' + k + '개 팀으로 나눴습니다.');
+    toast(t('{n}명을 {k}개 팀으로 나눴습니다.', { n: names.length, k: k }));
   }
 
   function copyTeamsResult() {
     var last = teamState.last;
-    if (!last) { toast('먼저 팀을 나누거나 순서를 뽑아 주세요.'); return; }
+    if (!last) { toast(t('먼저 팀을 나누거나 순서를 뽑아 주세요.')); return; }
     var text;
     if (last.mode === 'draw') {
       text = last.order.map(function (name, i) { return (i + 1) + '. ' + name; }).join('\n');
     } else {
-      text = last.teams.map(function (t) {
-        return t.name + ' (' + t.members.length + '명): ' + t.members.join(', ');
+      text = last.teams.map(function (tm) {
+        return window.RTTP_I18N.t('{name} ({n}명): {members}', { name: tm.name, n: tm.members.length, members: tm.members.join(', ') });
       }).join('\n');
     }
-    copyTextWithToast(text, '결과를 복사했습니다.');
+    copyTextWithToast(text, t('결과를 복사했습니다.'));
   }
 
   function initTeams() {
@@ -1339,4 +1367,43 @@
   initLotto();
   initTeams();
   initTabs();
+
+  /* ================= 언어 전환 시 동적 화면 갱신 ================= */
+  function sameList(a, b) {
+    return a.length === b.length && a.every(function (v, i) { return v === b[i]; });
+  }
+  function refreshLang() {
+    // 룰렛: 기본 항목이면 새 언어 기본값으로 교체
+    if (sameList(roulette.items, ROULETTE_DEFAULT_KO) || sameList(roulette.items, ROULETTE_DEFAULT_EN)) {
+      roulette.items = defaultRouletteItems();
+      if (rouletteItemsEl) rouletteItemsEl.value = roulette.items.join('\n');
+    }
+    var resultEl = $('#rouletteResult');
+    if (resultEl && !roulette.spinning && !resultEl.classList.contains('is-win')) {
+      resultEl.textContent = t('돌리기 버튼을 눌러 시작하세요');
+    }
+    drawWheel(roulette.rotation);
+    updateSpinEnabled();
+    renderRouletteHistory();
+
+    // 사다리: 기본 참가자/결과 이름이면 새 언어 기본값으로 교체
+    for (var i = 0; i < ladder.count; i++) {
+      if (isDefaultLabel(ladder.names[i], i)) ladder.names[i] = playerDefault(i);
+      if (isDefaultLabel(ladder.results[i], i)) ladder.results[i] = resultDefault(i);
+    }
+    renderLadderInputs();
+    renderLadder();
+    renderLadderResults();
+
+    // 로또
+    updateLottoUi();
+    renderLottoResults();
+    renderLottoHistory();
+
+    // 제비뽑기·팀
+    $('#btnTeamRun').textContent = teamState.mode === 'team' ? t('🎁 팀 나누기') : t('🎏 순서 뽑기');
+    updateTeamInfo();
+    renderTeamsResult();
+  }
+  if (window.RTTP_I18N) window.RTTP_I18N.onChange(refreshLang);
 })();
